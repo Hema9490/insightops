@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: "https://insightops-api.onrender.com/api",
 });
 
 api.interceptors.request.use((config) => {
@@ -20,9 +20,11 @@ api.interceptors.response.use(
       const refreshToken = localStorage.getItem("refresh_token");
       if (refreshToken) {
         try {
-          const { data } = await axios.post("/api/auth/refresh", {}, {
-            headers: { Authorization: `Bearer ${refreshToken}` },
-          });
+          const { data } = await axios.post(
+            "https://insightops-api.onrender.com/api/auth/refresh",
+            {},
+            { headers: { Authorization: `Bearer ${refreshToken}` } }
+          );
           localStorage.setItem("access_token", data.access_token);
           original.headers.Authorization = `Bearer ${data.access_token}`;
           return api(original);
