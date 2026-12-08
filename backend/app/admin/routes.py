@@ -38,9 +38,16 @@ def update_role(user_id):
 @jwt_required()
 @admin_required()
 def seed_demo_data():
-    """Load 45 days of demo orders and run anomaly detection once."""
-    if Order.query.count() > 0:
+    """Load 45 days of demo orders and run anomaly detection once.
+    Use ?reset=1 to clear existing orders and alerts first."""
+    reset = request.args.get("reset") == "1"
+    if Order.query.count() > 0 and not reset:
         return jsonify({"error": "orders already exist"}), 409
+
+    if reset:
+        AnomalyFlag.query.delete()
+        Order.query.delete()
+        db.session.commit()
 
     user_id = int(get_jwt_identity())
     products = ["Widget A", "Widget B", "Gadget Pro", "Service Plan", "Bulk Pack"]
