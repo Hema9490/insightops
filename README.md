@@ -1,4 +1,6 @@
 # InsightOps: Analytics & Automation Platform
+![CI](https://github.com/Hema9490/insightops/actions/workflows/ci.yml/badge.svg)
+
 
 **Live demo:** https://insightops-web.onrender.com
 (Hosted on Render's free plan, so the first load can take up to 50 seconds.)
