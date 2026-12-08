@@ -33,6 +33,9 @@ Open http://localhost and log in with `admin@insightops.com` / `admin123`.
 
 ## Deployment notes
 - The live demo runs the Flask API, PostgreSQL and Redis on Render.
+
+**Demo login:** `demo@insightops.com` / `Demo@12345`
+
 - The Celery worker and beat scheduler are included in `docker-compose.yml`. The free live demo runs without them, so demo anomalies are generated once by an admin-only `/api/admin/seed` endpoint.
 
 ## Project structure
